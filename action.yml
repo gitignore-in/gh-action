@@ -55,12 +55,12 @@ inputs:
     default: ""
   gitignore-version:
     description: |
-      Version of the gitignore-in binary to download (e.g. v0.2.1).
+      Version of the gitignore-in binary to download (e.g. v0.2.2).
       Defaults to the version bundled with this action release.
       This input selects the release artifact only; checksum policy is
       controlled separately by allow-unverified-gitignore-version.
     required: false
-    default: "v0.2.1"
+    default: "v0.2.2"
   allow-unverified-gitignore-version:
     description: |
       Allow a custom gitignore-version without SHA-256 verification.
@@ -106,15 +106,9 @@ runs:
         ref: ${{ inputs.base_branch || github.event.repository.default_branch }}
         path: repository
 
-    - uses: gitignore-in/install-gibo@cf6d9d920a5d429b474661c4c1493b77f187d3db # main
+    - uses: gitignore-in/install-gibo@89c260385a8a153deaa11c836deea44ff390abe9 # main
       with:
         boilerplates-ref: ${{ inputs.boilerplates_ref }}
-    - name: cache gitignore.in binary
-      id: gitignore-in-cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ runner.temp }}/gitignore-in
-        key: gitignore-in-${{ runner.os }}-${{ runner.arch }}-${{ inputs.gitignore-version }}-v1
     - name: warn when boilerplates_ref is not set
       if: inputs.boilerplates_ref == ''
       run: |
@@ -176,7 +170,7 @@ runs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
 
-    - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
+    - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
       if: steps.check.outputs.changed == 'true'
       id: create_pull_request
       with:
