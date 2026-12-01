@@ -251,6 +251,9 @@ jobs:
       - name: uses exit 2 for update-version usage errors
         run: bash scripts/test-update-version-usage.sh
 
+      - name: verifies version coherence helper behavior
+        run: bash scripts/test-check-version-sha256-coherence.sh
+
       - name: install helper handles bundled and unverified versions
         run: bash scripts/test-install-gitignore-in.sh
 
