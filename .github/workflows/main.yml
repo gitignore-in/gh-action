@@ -158,6 +158,9 @@ jobs:
       - name: uses exit 2 for update-version usage errors
         run: bash scripts/test-update-version-usage.sh
 
+      - name: covers release update input resolution
+        run: bash scripts/test-prepare-release-update.sh
+
       - name: verifies version coherence helper behavior
         run: bash scripts/test-check-version-sha256-coherence.sh
 
