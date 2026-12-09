@@ -74,6 +74,12 @@ inputs:
       release checksum-verified.
     required: false
     default: "false"
+  create-pull-request:
+    description: |
+      Whether to create or update a pull request when .gitignore changes.
+      Default: true.
+    required: false
+    default: "true"
   timeout_seconds:
     description: |
       Positive timeout in seconds for the gitignore.in generation step.
@@ -169,7 +175,7 @@ runs:
       working-directory: repository
 
     - name: preflight pull request permissions
-      if: steps.check.outputs.changed == 'true'
+      if: inputs.create-pull-request == 'true' && steps.check.outputs.changed == 'true'
       run: |
         "${GITHUB_ACTION_PATH}/scripts/check-create-pull-request-permissions.sh"
       shell: bash
@@ -177,7 +183,7 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
 
     - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
-      if: steps.check.outputs.changed == 'true'
+      if: inputs.create-pull-request == 'true' && steps.check.outputs.changed == 'true'
       id: create_pull_request
       with:
         branch: ${{ inputs.branch_name }}
