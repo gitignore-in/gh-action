@@ -78,8 +78,7 @@ jobs:
     name: test (${{ matrix.os }})
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     strategy:
       matrix:
         os:
@@ -88,6 +87,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
+        with:
+          create-pull-request: false
       - name: verify binary is accessible after action
         run: gitignore.in --version
 
@@ -119,12 +120,12 @@ jobs:
     timeout-minutes: 15
     name: test (boilerplates_ref passthrough)
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         with:
+          create-pull-request: false
           boilerplates_ref: main
 
   example-custom-gitignore-version:
@@ -132,12 +133,12 @@ jobs:
     timeout-minutes: 15
     name: test (custom gitignore-version)
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         with:
+          create-pull-request: false
           gitignore-version: v0.2.0
           allow-unverified-gitignore-version: true
       - name: verify binary is accessible after action
