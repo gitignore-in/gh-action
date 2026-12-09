@@ -78,8 +78,7 @@ jobs:
     name: test (${{ matrix.os }})
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     strategy:
       matrix:
         os:
@@ -119,8 +118,7 @@ jobs:
     timeout-minutes: 15
     name: test (boilerplates_ref passthrough)
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
@@ -132,8 +130,7 @@ jobs:
     timeout-minutes: 15
     name: test (custom gitignore-version)
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
