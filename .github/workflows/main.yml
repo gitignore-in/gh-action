@@ -87,6 +87,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
+        with:
+          create-pull-request: false
       - name: verify binary is accessible after action
         run: gitignore.in --version
 
@@ -123,6 +125,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         with:
+          create-pull-request: false
           boilerplates_ref: main
 
   example-custom-gitignore-version:
@@ -135,6 +138,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./
         with:
+          create-pull-request: false
           gitignore-version: v0.2.0
           allow-unverified-gitignore-version: true
       - name: verify binary is accessible after action
