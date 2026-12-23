@@ -154,6 +154,10 @@ See [Operational state machines](docs/state-machines.md) for the pull request,
 draft release, release update, and workflow concurrency boundaries that govern
 this action.
 
+See [Release governance](docs/RELEASE.md) for the release lifecycle, the
+maintainer's manual publish step, and the policy on referencing the action by
+`@main` versus a release tag.
+
 ## License
 
 MIT
