@@ -162,6 +162,11 @@ See [Operational state machines](docs/state-machines.md) for the pull request,
 draft release, release update, and workflow concurrency boundaries that govern
 this action.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues, submit changes,
+and choose between `@main` and a release tag.
+
 ## License
 
 MIT
