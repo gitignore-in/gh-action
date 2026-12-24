@@ -27,16 +27,32 @@ permissions="$(
 	printf '%s' "${repo_json}" | ruby -e '
 		require "json"
 		data = JSON.parse(STDIN.read)
-		perms = data.fetch("permissions", {})
-		puts [perms["push"], perms["pull"]].map { |value| value ? "true" : "false" }.join(" ")
+		repo = ENV.fetch("GITHUB_REPOSITORY")
+		raise "repository response did not match the requested repository" unless data.is_a?(Hash) && repo.casecmp?(data["full_name"])
+		unless data.key?("permissions")
+			puts "unknown"
+			exit
+		end
+		perms = data["permissions"]
+		raise "repository permissions metadata was invalid" unless perms.is_a?(Hash)
+		push = perms["push"]
+		pull = perms["pull"]
+		raise "repository permissions metadata was invalid" unless [true, false].include?(push) && [true, false].include?(pull)
+		puts ["known", push, pull].join(" ")
 	'
-)"
+)" || {
+	echo "::error::GitHub returned an invalid repository permissions response." >&2
+	exit 1
+}
 
-read -r push_permission pull_permission <<<"${permissions}"
-push_permission="${push_permission:-false}"
-pull_permission="${pull_permission:-false}"
+read -r permission_state push_permission pull_permission <<<"${permissions}"
 
-if [ "${push_permission}" != "true" ] || [ "${pull_permission}" != "true" ]; then
-	echo "::error::This action needs repository write access for both contents and pull requests. GitHub reported permissions.push=${push_permission} permissions.pull=${pull_permission}; add permissions: contents: write and pull-requests: write to the consumer workflow." >&2
+if [ "${permission_state}" = "unknown" ]; then
+	echo "::notice::GitHub omitted repository permissions metadata. GitHub will evaluate write access when pushing changes and creating the pull request." >&2
+	exit 0
+fi
+
+if [ "${permission_state}" != "known" ] || [ "${push_permission}" != "true" ] || [ "${pull_permission}" != "true" ]; then
+	echo "::error::This action needs repository write access for both contents and pull requests. GitHub reported permissions.push=${push_permission} permissions.pull=${pull_permission}. Check contents: write and pull-requests: write in the calling workflow." >&2
 	exit 1
 fi

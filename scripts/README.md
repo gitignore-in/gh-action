@@ -10,7 +10,7 @@ as part of the action. Renaming or moving them is a breaking change.
 | Script | Purpose |
 | --- | --- |
 | `capture-boilerplates-ref.sh` | Captures the boilerplates database HEAD commit SHA, or an empty string when unavailable |
-| `check-create-pull-request-permissions.sh` | Fails fast when the Actions token cannot write repository contents and pull requests |
+| `check-create-pull-request-permissions.sh` | Checks reported push and pull access and defers to GitHub when the repository response omits permissions |
 | `has-meaningful-gitignore-diff.sh` | Determines whether a `.gitignore` diff contains meaningful changes (ignoring comment-only lines) |
 | `run-with-timeout.sh` | Runs a command with a timeout, forwarding signals for clean shutdown |
 

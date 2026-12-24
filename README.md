@@ -35,8 +35,9 @@ steps:
 - uses: gitignore-in/gh-action@main
 ```
 
-> **Note:** Repositories whose default token permissions are set to read-only (common in organizations) must declare `contents: write` and `pull-requests: write` explicitly. The action uses `github.token` to create the pull request via `peter-evans/create-pull-request`, so without these permissions the PR step will fail silently.
-> The action now checks those permissions before creating the PR and stops with a clear error if they are missing.
+> **Note:** Declare `contents: write` and `pull-requests: write` in the workflow that calls the action.
+> The preflight stops when the repository response explicitly denies push or pull access.
+> If GitHub omits the permissions field for the requested repository, the action reports that it cannot verify access and continues. GitHub enforces the token permissions when the action pushes changes and creates the pull request.
 
 For production use, pin to a specific tag or SHA to avoid unexpected changes:
 
