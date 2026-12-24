@@ -73,7 +73,7 @@ Windows and other platforms are not supported. The action exits with an error if
 | `pr_body` | Pull request body | `Update .gitignore by gitignore.in` |
 | `delete_branch` | Delete the branch after merge | `true` |
 | `boilerplates_ref` | Git ref (branch, tag, or SHA) of the [toptal/gitignore](https://github.com/toptal/gitignore) boilerplates database to pin. When set, every run produces identical `.gitignore` output for the same `.gitignore.in` template. Leave empty to always use the latest boilerplates (default, non-deterministic). | `""` |
-| `gitignore-version` | Version of the `gitignore-in` binary to download (e.g. `v0.2.1`). This input selects the release artifact only. | `v0.2.1` |
+| `gitignore-version` | Version of the `gitignore-in` binary to download (e.g. `v0.2.1`). This input selects the release artifact only. | The version bundled with this action release (see `action.yml`) |
 | `allow-unverified-gitignore-version` | Checksum policy for non-bundled `gitignore-version` values. Leave this disabled unless you are intentionally testing a pre-release binary. | `false` |
 | `timeout_seconds` | Positive timeout in seconds for the `gitignore.in` generation step. Lower this value for fail-fast workflows or raise it for slow runners. | `300` |
 
