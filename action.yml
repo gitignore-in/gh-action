@@ -19,6 +19,12 @@ inputs:
       Leave empty to use the repository's default branch.
     required: false
     default: ""
+  fetch-depth:
+    description: |
+      Number of commits to fetch for the repository checkout.
+      Set 0 to fetch the full history. Default: 1.
+    required: false
+    default: "1"
   commit_message:
     description: |
       Commit message for the .gitignore update.
@@ -55,12 +61,12 @@ inputs:
     default: ""
   gitignore-version:
     description: |
-      Version of the gitignore-in binary to download (e.g. v0.2.1).
+      Version of the gitignore-in binary to download (e.g. v0.2.2).
       Defaults to the version bundled with this action release.
       This input selects the release artifact only; checksum policy is
       controlled separately by allow-unverified-gitignore-version.
     required: false
-    default: "v0.2.1"
+    default: "v0.2.2"
   allow-unverified-gitignore-version:
     description: |
       Allow a custom gitignore-version without SHA-256 verification.
@@ -68,6 +74,12 @@ inputs:
       release checksum-verified.
     required: false
     default: "false"
+  create-pull-request:
+    description: |
+      Whether to create or update a pull request when .gitignore changes.
+      Default: true.
+    required: false
+    default: "true"
   timeout_seconds:
     description: |
       Positive timeout in seconds for the gitignore.in generation step.
@@ -102,19 +114,13 @@ runs:
   steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
-        fetch-depth: 0
+        fetch-depth: ${{ inputs.fetch-depth }}
         ref: ${{ inputs.base_branch || github.event.repository.default_branch }}
         path: repository
 
-    - uses: gitignore-in/install-gibo@cf6d9d920a5d429b474661c4c1493b77f187d3db # main
+    - uses: gitignore-in/install-gibo@b25fac66e7635d57db15e5a78ab3105fda87d631 # main
       with:
         boilerplates-ref: ${{ inputs.boilerplates_ref }}
-    - name: cache gitignore.in binary
-      id: gitignore-in-cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ runner.temp }}/gitignore-in
-        key: gitignore-in-${{ runner.os }}-${{ runner.arch }}-${{ inputs.gitignore-version }}-v1
     - name: warn when boilerplates_ref is not set
       if: inputs.boilerplates_ref == ''
       run: |
@@ -169,15 +175,15 @@ runs:
       working-directory: repository
 
     - name: preflight pull request permissions
-      if: steps.check.outputs.changed == 'true'
+      if: inputs.create-pull-request == 'true' && steps.check.outputs.changed == 'true'
       run: |
         "${GITHUB_ACTION_PATH}/scripts/check-create-pull-request-permissions.sh"
       shell: bash
       env:
         GITHUB_TOKEN: ${{ github.token }}
 
-    - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
-      if: steps.check.outputs.changed == 'true'
+    - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+      if: inputs.create-pull-request == 'true' && steps.check.outputs.changed == 'true'
       id: create_pull_request
       with:
         branch: ${{ inputs.branch_name }}

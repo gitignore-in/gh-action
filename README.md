@@ -67,12 +67,13 @@ Windows and other platforms are not supported. The action exits with an error if
 |---|---|---|
 | `branch_name` | Branch name for the pull request | `gitignore-in` |
 | `base_branch` | Base branch for the pull request | repository default branch |
+| `fetch-depth` | Number of commits to fetch for the repository checkout; set `0` for full history | `1` |
 | `commit_message` | Commit message for the `.gitignore` update | `Update .gitignore by gitignore.in` |
 | `pr_title` | Pull request title | `Update .gitignore` |
 | `pr_body` | Pull request body | `Update .gitignore by gitignore.in` |
 | `delete_branch` | Delete the branch after merge | `true` |
 | `boilerplates_ref` | Git ref (branch, tag, or SHA) of the [toptal/gitignore](https://github.com/toptal/gitignore) boilerplates database to pin. When set, every run produces identical `.gitignore` output for the same `.gitignore.in` template. Leave empty to always use the latest boilerplates (default, non-deterministic). | `""` |
-| `gitignore-version` | Version of the `gitignore-in` binary to download (e.g. `v0.2.1`). This input selects the release artifact only. | `v0.2.1` |
+| `gitignore-version` | Version of the `gitignore-in` binary to download (e.g. `v0.2.1`). This input selects the release artifact only. | The version bundled with this action release (see `action.yml`) |
 | `allow-unverified-gitignore-version` | Checksum policy for non-bundled `gitignore-version` values. Leave this disabled unless you are intentionally testing a pre-release binary. | `false` |
 | `timeout_seconds` | Positive timeout in seconds for the `gitignore.in` generation step. Lower this value for fail-fast workflows or raise it for slow runners. | `300` |
 
@@ -83,6 +84,13 @@ Windows and other platforms are not supported. The action exits with an error if
 >
 > If you override `gitignore-version`, set `allow-unverified-gitignore-version: "true"` to opt in
 > to the unverified download path. The version selector and checksum policy are separate inputs.
+
+### Limiting checkout history
+
+The action fetches one commit by default because generating `.gitignore` and creating or
+updating its pull request do not require the repository's complete history. Set
+`fetch-depth: "0"` when a surrounding workflow needs full history, such as generating
+content from earlier commits.
 
 ### Pinning the boilerplates database
 
@@ -153,6 +161,11 @@ and `bundled-binary.sha256`.
 See [Operational state machines](docs/state-machines.md) for the pull request,
 draft release, release update, and workflow concurrency boundaries that govern
 this action.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues, submit changes,
+and choose between `@main` and a release tag.
 
 ## License
 
