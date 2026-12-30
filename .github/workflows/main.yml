@@ -165,6 +165,9 @@ jobs:
       - name: covers release update input resolution
         run: bash scripts/test-prepare-release-update.sh
 
+      - name: Protect published releases when preparing a draft
+        run: bash scripts/test-prepare-draft-release.sh
+
       - name: verifies version coherence helper behavior
         run: bash scripts/test-check-version-sha256-coherence.sh
 
