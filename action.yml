@@ -118,7 +118,7 @@ runs:
         ref: ${{ inputs.base_branch || github.event.repository.default_branch }}
         path: repository
 
-    - uses: gitignore-in/install-gibo@89c260385a8a153deaa11c836deea44ff390abe9 # main
+    - uses: gitignore-in/install-gibo@b25fac66e7635d57db15e5a78ab3105fda87d631 # main
       with:
         boilerplates-ref: ${{ inputs.boilerplates_ref }}
     - name: warn when boilerplates_ref is not set
@@ -182,7 +182,7 @@ runs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
 
-    - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+    - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
       if: inputs.create-pull-request == 'true' && steps.check.outputs.changed == 'true'
       id: create_pull_request
       with:

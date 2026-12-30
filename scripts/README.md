@@ -22,6 +22,7 @@ They are not part of the action's public interface.
 | Script | Purpose |
 | --- | --- |
 | `check-version-sha256-coherence.sh` | Checks that the bundled binary version matches its SHA-256 checksum |
+| `prepare-release-update.sh` | Resolves and validates release-update dispatch inputs |
 | `update-version.sh` | Updates the bundled `gitignore.in` version string in `action.yml` (release tooling) |
 
 ## Tests
@@ -30,6 +31,7 @@ They are not part of the action's public interface.
 | --- | --- |
 | `test-capture-boilerplates-ref.sh` | Tests for `capture-boilerplates-ref.sh` |
 | `test-has-meaningful-gitignore-diff.sh` | Tests for `has-meaningful-gitignore-diff.sh` |
+| `test-prepare-release-update.sh` | Tests for `prepare-release-update.sh` |
 | `test-run-with-timeout.sh` | Tests for `run-with-timeout.sh` |
 | `test-run-with-timeout-signals.sh` | Signal handling tests for `run-with-timeout.sh` |
 | `test-update-version-usage.sh` | Tests for `update-version.sh` |
