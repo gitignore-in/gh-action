@@ -14,7 +14,7 @@ When reporting a bug, include:
 - Runner OS and architecture
 - The action version you are using (`@main`, a tag, or a pinned SHA)
 
-For security vulnerabilities, open a [private security advisory](https://github.com/gitignore-in/gh-action/security/advisories/new) instead of a public issue.
+For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and open a [private security advisory](https://github.com/gitignore-in/gh-action/security/advisories/new) instead of a public issue.
 
 ## Submitting Changes
 

@@ -34,6 +34,31 @@ run_tracked_case() {
 	)
 }
 
+run_untracked_case() {
+	local name="$1"
+	local expected="$2"
+	local contents="$3"
+	local tmpdir
+
+	tmpdir="$(mktemp -d)"
+	(
+		trap 'rm -rf "${tmpdir}"' EXIT
+		cd "${tmpdir}"
+
+		git init --quiet
+		git config user.name test
+		git config user.email test@example.com
+		printf '%s' "${contents}" >.gitignore
+
+		GITHUB_OUTPUT="${tmpdir}/output.txt" "${helper}" .gitignore
+		if ! grep -qx "changed=${expected}" "${tmpdir}/output.txt"; then
+			echo "${name}: expected changed=${expected}" >&2
+			cat "${tmpdir}/output.txt" >&2
+			exit 1
+		fi
+	)
+}
+
 run_tracked_case \
 	"leading whitespace change is meaningful" \
 	true \
@@ -51,6 +76,12 @@ run_tracked_case \
 	true \
 	$'node_modules/\n.env\n' \
 	$'node_modules/\nbuild/\n'
+
+run_tracked_case \
+	"plus-minus-prefixed patterns are meaningful" \
+	true \
+	$'node_modules/\n.env\n' \
+	$'node_modules/\n.env\n+cache/\n-build/\n'
 
 run_tracked_case \
 	"comment-only diff is ignored" \
@@ -75,3 +106,8 @@ run_tracked_case \
 	true \
 	$'*.log\n!keep.log\n' \
 	$'!keep.log\n*.log\n'
+
+run_untracked_case \
+	"untracked file is meaningful" \
+	true \
+	$'node_modules/\n'
