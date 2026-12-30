@@ -21,9 +21,7 @@ They are not part of the action's public interface.
 
 | Script | Purpose |
 | --- | --- |
-| `check-required-status-checks.sh` | Verifies that required status checks are configured on the branch ruleset |
 | `check-version-sha256-coherence.sh` | Checks that the bundled binary version matches its SHA-256 checksum |
-| `configure-branch-ruleset.sh` | Applies the required-status-checks ruleset to the default branch (requires admin token) |
 | `prepare-release-update.sh` | Resolves and validates release-update dispatch inputs |
 | `prepare-draft-release.sh` | Check that a tag is absent or points to a draft before replacing it |
 | `update-version.sh` | Updates the bundled `gitignore.in` version string in `action.yml` (release tooling) |
@@ -33,7 +31,6 @@ They are not part of the action's public interface.
 | Script | Purpose |
 | --- | --- |
 | `test-capture-boilerplates-ref.sh` | Tests for `capture-boilerplates-ref.sh` |
-| `test-configure-branch-ruleset.sh` | Tests for `configure-branch-ruleset.sh` |
 | `test-has-meaningful-gitignore-diff.sh` | Tests for `has-meaningful-gitignore-diff.sh` |
 | `test-prepare-release-update.sh` | Tests for `prepare-release-update.sh` |
 | `test-prepare-draft-release.sh` | Test draft and published release handling with a local GitHub CLI stub |
